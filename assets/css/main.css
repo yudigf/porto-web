@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-gray-100 font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .bento-card {
+    @apply bg-dark-card border border-dark-border rounded-2xl p-6 transition-all duration-300 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/10 hover:-translate-y-1;
+  }
+  
+  .tag {
+    @apply inline-block px-3 py-1 text-sm bg-accent/10 text-accent border border-accent/20 rounded-full transition-all duration-200 hover:bg-accent/20 hover:scale-105;
+  }
+
+  .tag-lg {
+    @apply inline-block px-4 py-2 text-base font-medium bg-accent/10 text-white border border-accent/30 rounded-xl transition-all duration-200 hover:bg-accent/20 hover:scale-105 hover:border-accent/50;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-400 via-purple-500 to-purple-600 bg-clip-text text-transparent;
+  }
+
+  .nav-link {
+    @apply text-gray-300 hover:text-white transition-colors duration-200 font-medium relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-to-r after:from-blue-500 after:to-purple-600 after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  .nav-link.router-link-active {
+    @apply text-white after:w-full;
+  }
+
+  .mobile-nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-dark-card transition-all duration-200;
+  }
+
+  .mobile-nav-link.router-link-active {
+    @apply text-white bg-accent/10 border border-accent/20;
+  }
+
+  .icon-btn {
+    @apply w-10 h-10 rounded-full bg-dark-card border border-dark-border flex items-center justify-center text-gray-400 hover:text-white hover:border-accent/50 hover:bg-accent/10 transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-blue-500/30 hover:scale-105 transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-dark-card border-2 border-accent/30 text-white font-semibold rounded-xl hover:bg-accent/10 hover:border-accent/50 hover:scale-105 transition-all duration-200;
+  }
+
+  .contact-btn {
+    @apply flex items-center gap-4 px-6 py-4 bg-dark-card border border-dark-border rounded-xl hover:border-accent/50 hover:bg-accent/5 transition-all duration-200 hover:scale-105 w-full;
+  }
+
+  .social-btn {
+    @apply w-12 h-12 rounded-xl bg-dark-card border border-dark-border flex items-center justify-center text-gray-400 hover:text-white hover:border-accent/50 hover:bg-gradient-to-br hover:from-blue-500/20 hover:to-purple-600/20 transition-all duration-200 hover:scale-110;
+  }
+
+  /* Fade-in animations */
+  .fade-in,
+  .fade-in-up {
+    opacity: 0;
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .fade-in-up {
+    transform: translateY(30px);
+  }
+
+  .fade-in.is-visible,
+  .fade-in-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .delay-1000 {
+    animation-delay: 1s;
+  }
+
+  /* Responsive text sizes */
+  @media (max-width: 640px) {
+    .bento-card {
+      @apply p-4;
+    }
+  }
+}
+
+
